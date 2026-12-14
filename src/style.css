@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+body { font-family: 'Avenir Next', system-ui, sans-serif; background: #f3efe8; color: #2a2420; margin: 0; }
+.app { max-width: 1200px; margin: 32px auto; padding: 0 20px; }
+button, select { font: inherit; font-size: 15px; padding: 8px 16px; border: 1px solid #d6cdbf; background: #fff; border-radius: 999px; cursor: pointer; color: inherit; transition: background .15s; }
+button:hover, select:hover { background: #faf6f0; }
+button.on { background: #2a2420; color: #fff; border-color: #2a2420; }
+.tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+.orient { margin-left: auto; display: flex; gap: 6px; }
+.orient button { font-size: 13px; padding: 6px 12px; }
+.controls { margin-bottom: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.notes { font-size: 20px; font-weight: 600; margin-left: 10px; letter-spacing: .08em; }
+.hint { color: #7a6f63; font-size: 14px; }
+
+.board { display: grid; position: relative; user-select: none; padding: 10px; }
+.board.vertical { width: max-content; margin: 0 auto; height: 900px; }
+.wood { background: linear-gradient(90deg, #4a2c1a, #5d3820 40%, #4e2e1b 70%, #5a3520); border-radius: 4px; box-shadow: 0 6px 20px rgba(60,30,10,.35); }
+.vertical .wood { background: linear-gradient(0deg, #4a2c1a, #5d3820 40%, #4e2e1b 70%, #5a3520); }
+.inlay-wrap { display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.inlay { display: flex; gap: 70px; }
+.vertical .inlay { gap: 90px; }
+.right .inlay, .left .inlay { flex-direction: column; }
+.inlay span { width: 14px; height: 14px; border-radius: 50%; background: #efe6d6; opacity: .85; }
+.inlay:not(.double) span + span { display: none; }
+
+.cell { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.cell:hover .string { filter: brightness(1.4); }
+.cell:hover::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(255,255,255,.12); }
+/* fret wires on the far side from the nut */
+.right .cell:not(.nut) { box-shadow: inset -3px 0 0 #b9b9b9; }
+.left .cell:not(.nut) { box-shadow: inset 3px 0 0 #b9b9b9; }
+.vertical .cell:not(.nut) { box-shadow: inset 0 -3px 0 #b9b9b9; }
+.right .nut { box-shadow: inset -8px 0 0 #f4eee2; }
+.left .nut { box-shadow: inset 8px 0 0 #f4eee2; }
+.vertical .nut { box-shadow: inset 0 -8px 0 #f4eee2; }
+.string { position: absolute; background: linear-gradient(#e8e2d0, #a59d88); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.right .string, .left .string { left: 0; right: 0; top: 50%; height: var(--w); transform: translateY(-50%); }
+.vertical .string { top: 0; bottom: 0; left: 50%; width: var(--w); transform: translateX(-50%); background: linear-gradient(90deg, #e8e2d0, #a59d88); }
+
+.dot { position: relative; z-index: 1; width: 30px; height: 30px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+.label { display: flex; align-items: center; justify-content: center; font-size: 13px; color: #7a6f63; }
+.sname { font-weight: 700; font-size: 15px; color: #2a2420; }
+
+.strings { margin-top: 16px; display: flex; gap: 18px; font-family: ui-monospace, monospace; font-size: 15px; color: #7a6f63; justify-content: center; }
+.result { margin-top: 18px; font-size: 48px; font-weight: 700; text-align: center; }
+.alt { font-size: 18px; font-weight: 400; color: #7a6f63; }
